@@ -1,0 +1,12 @@
+{
+  "name": "diff-review",
+  "version": "0.1.0",
+  "description": "GitHub-like browser diff review that feeds line comments back to a Claude Code session",
+  "type": "module",
+  "bin": { "diff-review": "review.mjs" },
+  "scripts": {
+    "review": "node review.mjs",
+    "install-skill": "node -e \"const fs=require('fs'),p=require('path'),d=p.join(require('os').homedir(),'.claude','skills','diff-review');fs.mkdirSync(d,{recursive:true});fs.copyFileSync('skill/SKILL.md',p.join(d,'SKILL.md'));console.log('installed to',d)\""
+  },
+  "engines": { "node": ">=18" }
+}

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Diff review</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.10.0/build/styles/github-dark.min.css" media="(prefers-color-scheme: dark)" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.10.0/build/styles/github.min.css" media="(prefers-color-scheme: light)" />
+  <script src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.10.0/build/highlight.min.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header id="topbar">
+    <div class="title">
+      <strong id="repo-name">…</strong>
+      <span class="pill" id="round"></span>
+      <span class="muted" id="base"></span>
+      <span class="stats" id="stats"></span>
+    </div>
+    <div class="controls">
+      <div class="seg" id="mode-seg" hidden>
+        <button data-mode="all" class="on">All changes</button>
+        <button data-mode="since">Since last review</button>
+      </div>
+      <div class="seg" id="view-seg">
+        <button data-view="split">Split</button>
+        <button data-view="unified">Unified</button>
+      </div>
+      <button id="cancel-btn" class="btn">Cancel</button>
+      <button id="submit-btn" class="btn primary">Finish review</button>
+    </div>
+  </header>
+
+  <div id="layout">
+    <aside id="sidebar">
+      <input id="filter" type="search" placeholder="Filter files…" />
+      <ul id="file-list"></ul>
+      <details id="last-round" hidden>
+        <summary>Last round's comments</summary>
+        <div id="last-round-body"></div>
+      </details>
+      <div class="help">
+        Click a line number (or the <b>+</b>) to comment. Shift-click or drag to select a range.
+        <kbd>Ctrl</kbd>+<kbd>Enter</kbd> saves, <kbd>Esc</kbd> cancels.
+      </div>
+    </aside>
+    <main id="files"><div class="empty">Loading…</div></main>
+  </div>
+
+  <dialog id="submit-dialog">
+    <form method="dialog">
+      <h2>Finish your review</h2>
+      <p id="submit-summary"></p>
+      <textarea id="general" rows="6" placeholder="Overall note for the agent (optional)"></textarea>
+      <div class="dialog-actions">
+        <button value="close" class="btn">Back</button>
+        <button id="confirm-submit" value="submit" class="btn primary">Submit</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="done" hidden>
+    <div class="done-card">
+      <h1 id="done-title">Review submitted</h1>
+      <p id="done-text">Your comments were sent back to the Claude session. You can close this tab.</p>
+    </div>
+  </div>
+</body>
+</html>

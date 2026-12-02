@@ -15,6 +15,9 @@
   --sel-bg: rgba(187, 128, 9, 0.25);
   --empty-bg: rgba(110, 118, 129, 0.08);
   --mono: ui-monospace, SFMono-Regular, "Cascadia Code", Consolas, "Liberation Mono", monospace;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  --add-fg: #3fb950;
+  --del-fg: #f85149;
 }
 @media (prefers-color-scheme: light) {
   :root {
@@ -33,6 +36,8 @@
     --hunk-bg: #ddf4ff;
     --sel-bg: #fff8c5;
     --empty-bg: #f6f8fa;
+    --add-fg: #1a7f37;
+    --del-fg: #cf222e;
   }
 }
 
@@ -42,7 +47,7 @@ html, body { margin: 0; height: 100%; }
 body {
   background: var(--bg);
   color: var(--fg);
-  font: 14px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  font: 14px/1.5 var(--sans);
   display: flex;
   flex-direction: column;
 }
@@ -76,8 +81,8 @@ kbd {
   background: var(--bg-3);
   border: 1px solid var(--border);
 }
-.stats .a { color: #3fb950; }
-.stats .d { color: #f85149; }
+.stats .a { color: var(--add-fg); }
+.stats .d { color: var(--del-fg); }
 
 .btn, .seg button {
   font: inherit;
@@ -135,8 +140,8 @@ kbd {
 #file-list .fname { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; direction: rtl; text-align: left; }
 #file-list .cc { font-size: 11px; background: var(--accent); color: #fff; border-radius: 999px; padding: 0 6px; }
 .status { font: 11px var(--mono); width: 14px; text-align: center; font-weight: 700; }
-.status.added { color: #3fb950; }
-.status.deleted { color: #f85149; }
+.status.added { color: var(--add-fg); }
+.status.deleted { color: var(--del-fg); }
 .status.modified { color: #d29922; }
 .status.renamed { color: #a371f7; }
 .help { font-size: 12px; color: var(--muted); margin-top: auto; }
@@ -183,11 +188,10 @@ table.diff {
   tab-size: 4;
   table-layout: fixed;
 }
-table.diff td { padding: 0; vertical-align: top; }
+table.diff td { vertical-align: top; }
+col.numcol { width: 52px; }
 td.num {
-  width: 52px;
-  min-width: 52px;
-  padding: 0 8px 0 4px !important;
+  padding: 0 8px 0 4px;
   text-align: right;
   color: var(--muted);
   user-select: none;
@@ -196,14 +200,14 @@ td.num {
   white-space: nowrap;
 }
 td.num:hover { color: var(--fg); }
-td.code { white-space: pre-wrap; word-break: break-all; padding-left: 4px !important; padding-right: 8px !important; }
+td.code { white-space: pre-wrap; word-break: break-all; padding: 0 8px 0 4px; }
 td.code .mk { user-select: none; display: inline-block; width: 14px; color: var(--muted); }
-tr.add td.code, td.code.add { background: var(--add-bg); }
-tr.add td.num, td.num.add { background: var(--add-num); }
-tr.del td.code, td.code.del { background: var(--del-bg); }
-tr.del td.num, td.num.del { background: var(--del-num); }
+td.code.add { background: var(--add-bg); }
+td.num.add { background: var(--add-num); }
+td.code.del { background: var(--del-bg); }
+td.num.del { background: var(--del-num); }
 td.blank { background: var(--empty-bg); }
-td.sel, tr.sel td { background: var(--sel-bg) !important; }
+table.diff td.sel, table.diff td.drag-sel { background: var(--sel-bg); }
 
 .add-btn {
   display: none;
@@ -220,9 +224,7 @@ td.sel, tr.sel td { background: var(--sel-bg) !important; }
   font-weight: 700;
   font-size: 13px;
 }
-tr:hover td.num.can .add-btn, td.num.can:hover .add-btn { display: block; }
-table.split tr:hover td.num.can .add-btn { display: none; }
-table.split tr td.num.can:hover .add-btn { display: block; }
+table.unified tr:hover td.num.can .add-btn, td.num.can:hover .add-btn { display: block; }
 td.num.has-comment::before {
   content: "";
   position: absolute;
@@ -234,14 +236,14 @@ td.num.has-comment::before {
 }
 
 tr.hunk td { background: var(--hunk-bg); color: var(--muted); }
-tr.hunk td.code { padding: 0 8px !important; }
+tr.hunk td.code { padding: 0 8px; }
 tr.hunk .expand { cursor: pointer; color: var(--accent); }
 tr.hunk .expand:hover { text-decoration: underline; }
 
 /* ---- comments ---- */
-tr.thread > td { padding: 0 !important; background: var(--bg-2); }
+tr.thread > td { padding: 0; background: var(--bg-2); }
 .thread-box {
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  font-family: var(--sans);
   font-size: 14px;
   margin: 8px;
   border: 1px solid var(--border);
@@ -254,13 +256,15 @@ tr.thread > td { padding: 0 !important; background: var(--bg-2); }
 .comment .meta { font-size: 12px; color: var(--muted); display: flex; gap: 8px; align-items: center; }
 .comment .meta .spacer { flex: 1; }
 .comment .body { white-space: pre-wrap; word-break: break-word; margin-top: 2px; }
+.orphans { border-bottom: 1px solid var(--border); background: var(--bg-2); padding: 4px 0; }
+.orphans-note { font-size: 12px; color: var(--muted); padding: 4px 12px 0; }
 .form { padding: 8px; }
 .form textarea, #general {
   width: 100%;
   min-height: 80px;
   resize: vertical;
   padding: 8px;
-  font: 14px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  font: 14px/1.5 var(--sans);
   color: var(--fg);
   background: var(--bg);
   border: 1px solid var(--border);

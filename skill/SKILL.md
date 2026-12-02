@@ -13,7 +13,7 @@ back to you as text. You fix, and run the review again, until they approve.
 Run from the repository you changed (any directory inside it):
 
 ```
-node C:/Users/pontussandberg/diff-review/review.mjs [--reset] [--base <rev>]
+node {{REVIEW_SCRIPT}} [--reset] [--base <rev>]
 ```
 
 - Run it with the Bash tool **in the background** (`run_in_background: true`) with

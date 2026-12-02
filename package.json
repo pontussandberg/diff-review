@@ -5,8 +5,7 @@
   "type": "module",
   "bin": { "diff-review": "review.mjs" },
   "scripts": {
-    "review": "node review.mjs",
-    "install-skill": "node -e \"const fs=require('fs'),p=require('path'),d=p.join(require('os').homedir(),'.claude','skills','diff-review');fs.mkdirSync(d,{recursive:true});fs.copyFileSync('skill/SKILL.md',p.join(d,'SKILL.md'));console.log('installed to',d)\""
+    "install-skill": "node install.mjs"
   },
   "engines": { "node": ">=18" }
 }

@@ -1,35 +1,34 @@
 # diff-review
 
-A review loop for Claude Code sessions. After the agent makes changes, it runs this tool: your
-working tree's diff opens in the browser in a GitHub-like view, you comment on lines, submit, and the
-comments go back to the agent with file, side, line range and the code you commented on. The agent
-fixes and runs it again, until you submit with no comments (approve) or tell it to commit in chat.
+A review loop for Claude Code. When the agent finishes a change, your diff opens in the browser
+in a GitHub-like view. You comment on lines and submit; the agent gets your comments (file, lines,
+code, text), answers questions, fixes, and opens the next round. Submit with no comments to
+approve, and it commits.
 
-No dependencies: Node 18+ and git. Syntax highlighting loads highlight.js from a CDN and falls
-back to plain text offline.
+## Install
 
-## Use
-
-```
-node review.mjs [--reset] [--base <rev>] [--no-open] [--port <n>]
-```
-
-- Diffs the working tree (tracked + untracked, honouring .gitignore) against `HEAD` or `--base`,
-  via a throwaway index, so your real index is never touched.
-- Click a line number (or the `+`) to comment; shift-click or drag for a range. `Ctrl+Enter` saves.
-- Split / unified view, per-file "Viewed", expand to full file, file filter.
-- From round 2: "Since last review" shows only what changed since your last comments, and the
-  sidebar lists last round's comments. Drafts survive a page reload.
-- Prints a `=== DIFF REVIEW RESULT ===` block to stdout on submit, and saves it as
-  `.git/diff-review/round-N.md`. Round state lives in `.git/diff-review/state.json` and is cleared
-  on approve or `--reset`.
-
-## Skill
-
-`skill/SKILL.md` teaches a Claude session the loop. Install it as a personal skill:
+Needs Node 18+ and git.
 
 ```
-npm run install-skill   # copies it to ~/.claude/skills/diff-review/
+git clone https://github.com/pontussandberg/diff-review.git
+cd diff-review
+node install.mjs
 ```
 
-Then `/diff-review` in any session, or the agent picks it up after executing a plan.
+Then start a new Claude Code session and run `/diff-review` (the agent also runs it on its own
+after carrying out a plan). Run `node install.mjs` again if you move the folder.
+
+## Reviewing
+
+- Click a line number to comment; shift-click or drag for a range. `Ctrl+Enter` saves.
+- Split or unified view, "Viewed" per file, expand to the whole file.
+- From round 2, "Since last review" shows only what changed since your last comments.
+- Drafts survive a reload. Cancel ends the loop without submitting.
+
+## How it works
+
+`review.mjs` snapshots the working tree (tracked and untracked files, honouring .gitignore)
+through a throwaway index, so your real index is never touched, and diffs it against `HEAD`
+(or `--base <rev>`). It serves the UI on 127.0.0.1 and prints a `=== DIFF REVIEW RESULT ===`
+block on submit, also saved as `.git/diff-review/round-N.md`. Run it by hand with
+`node review.mjs [--reset] [--base <rev>] [--no-open] [--port <n>]`.

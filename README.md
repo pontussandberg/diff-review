@@ -7,7 +7,7 @@ approve, and it commits.
 
 ## Install
 
-Needs Node 18+ and git. While the repo is private, clone with `gh repo clone pontussandberg/diff-review`.
+Needs Node 18+ and git.
 
 ```
 git clone https://github.com/pontussandberg/diff-review.git
